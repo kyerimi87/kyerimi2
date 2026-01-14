@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>빨간 머리 앤 스토리 매칭 게임 (20단계)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Nanum Gothic', sans-serif; 
+            background-color: #fdf5e6; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+        h1 { 
+            color: #8b4513; 
+            margin-bottom: 10px;
+        }
+        .instructions { 
+            margin-bottom: 25px; 
+            color: #555; 
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        /* 게임 보드 레이아웃 */
+        .game-container { 
+            display: flex; 
+            gap: 50px; /* 카드와 슬롯 사이 간격 */
+            justify-content: center; 
+            width: 100%;
+            max-width: 1200px; /* 전체 컨테이너 최대 너비 */
+        }
+        
+        /* 스토리 카드 박스 (드래그 대상) */
+        .card-container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; /* 카드 간 간격 */
+            width: 380px; /* 카드 컨테이너 너비 */
+            max-height: 800px; /* 카드리스트 최대 높이 */
+            overflow-y: auto; /* 스크롤 가능하게 */
+            padding: 15px;
+            border: 2px solid #deb887;
+            border-radius: 10px;
+            background-color: #fffaf0;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.05); /* 내부 그림자 */
+        }
+        /* 스크롤바 스타일링 (선택 사항) */
+        .card-container::-webkit-scrollbar { width: 8px; }
+        .card-container::-webkit-scrollbar-thumb { background-color: #d2b48c; border-radius: 4px; }
+        .card-container::-webkit-scrollbar-track { background-color: #f5deb3; }
+
+        .card { 
+            background-color: #fff; 
+            border: 1px solid #dcdcdc; 
+            padding: 12px 18px; 
+            border-radius: 6px; 
+            cursor: grab; 
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.08); 
+            transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+            line-height: 1.4;
+            font-size: 0.95em;
+        }
+        .card:active { 
+            cursor: grabbing; 
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* 타임라인 박스 (드롭 대상) */
+        .timeline { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; /* 슬롯 간 간격 */
+            width: 550px; /* 타임라인 컨테이너 너비 */
+        }
+        .slot { 
+            border: 2px dashed #a0522d; 
+            border-radius: 8px; 
+            min-height: 70px; /* 슬롯 최소 높이 */
+            display: flex; 
+            align-items: center; 
+            padding: 10px 15px 10px 40px; /* 숫자 자리 확보 */
+            background-color: #fffaf0; 
+            position: relative; 
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .slot::before { 
+            content: attr(data-order); 
+            position: absolute; 
+            left: 10px; /* 숫자 위치 */
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold; 
+            color: #8b4513; 
+            font-size: 1.2em;
+            width: 25px; /* 숫자가 차지할 공간 */
+            text-align: center;
+        }
+        .slot.hovered { 
+            background-color: #ffe4b5; 
+            border-color: #d2691e;
+        }
+        .slot.correct {
+            border-color: #28a745; /* 정답 */
+            background-color: #e6ffe6;
+        }
+        .slot.incorrect {
+            border-color: #dc3545; /* 오답 */
+            background-color: #ffe6e6;
+        }
+        /* 드롭된 카드가 슬롯 안에 있을 때의 스타일 */
+        .slot .card {
+            margin: 0; /* 내부 마진 제거 */
+            cursor: default; /* 드래그 중이 아닐 때는 커서 변경 */
+            box-shadow: none; /* 드롭된 카드는 그림자 제거 */
+            transform: none; /* 드롭된 카드는 transform 제거 */
+            width: 100%; /* 슬롯 너비에 맞춤 */
+            border: 1px solid #dcdcdc; /* 테두리 유지 */
+        }
+
+
+        .result { 
+            margin-top: 30px; 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            color: #d2691e; 
+            text-align: center;
+        }
+        button { 
+            padding: 12px 25px; 
+            background-color: #8b4513; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            margin-top: 25px; 
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+        }
+        button:hover { 
+            background-color: #a0522d; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌸 Anne of Green Gables Story Timeline</h1>
+    <p class="instructions">
+        앤의 성장 과정에 맞춰 왼쪽의 20가지 사건 카드를 오른쪽 시간순(1~20) 슬롯에 드래그하여 배치하세요!<br>
+        모두 배치한 후 '결과 확인하기' 버튼을 눌러보세요.
+    </p>
+
+    <div class="game-container">
+        <div class="card-container" id="cards">
+            <div class="card" draggable="true" id="event-4" data-index="4">결정: 앤의 불우한 과거를 듣고 마릴라가 그녀를 키우기로 결심함.</div>
+            <div class="card" draggable="true" id="event-1" data-index="1">착오의 시작: 매슈가 남자아이 대신 기차역에서 기다리던 빨간 머리 소녀 앤을 만남.</div>
+            <div class="card" draggable="true" id="event-3" data-index="3">앤의 슬픔: 자신이 환영받지 못한다는 사실에 '절망의 구렁텅이'에 빠진 앤.</div>
+            <div class="card" draggable="true" id="event-2" data-index="2">첫 만남의 실망: 마릴라가 여자아이가 온 것을 보고 고아원으로 돌려보내려 함.</div>
+            
+            <div class="card" draggable="true" id="event-8" data-index="8">첫 주일학교: 모자에 꽃을 가득 꽂고 교회에 가서 마을 사람들을 놀라게 함.</div>
+            <div class="card" draggable="true" id="event-5" data-index="5">레이첼 부인과의 충돌: 외모를 비하하는 레이첼 부인에게 화를 내고 사과하는 사건.</div>
+            <div class="card" draggable="true" id="event-7" data-index="7">브로치 분실 사건: 마릴라의 자수정 브로치를 훔쳤다는 오해를 받고 집에서 쫓겨날 뻔함.</div>
+            <div class="card" draggable="true" id="event-6" data-index="6">영혼의 단짝: 다이애나 베리와 만나 평생의 우정을 맹세함.</div>
+
+            <div class="card" draggable="true" id="event-9" data-index="9">석판 사건: 머리카락을 '당근'이라고 놀리는 길버트의 머리를 석판으로 내리침.</div>
+            <div class="card" draggable="true" id="event-11" data-index="11">지붕 위 걷기: 친구들의 부추김에 지붕 위를 걷다가 떨어져 발목을 다침.</div>
+            <div class="card" draggable="true" id="event-10" data-index="10">딸기주 소동: 다이애나에게 주스인 줄 알고 포도주를 대접해 취하게 함.</div>
+            <div class="card" draggable="true" id="event-12" data-index="12">민트 케이크: 케이크에 바닐라 향료 대신 진통제를 넣어 목사님 부부를 당황시킴.</div>
+
+            <div class="card" draggable="true" id="event-15" data-index="15">퀸 학원 준비: 선생님이 되기 위해 길버트와 경쟁하며 입시 공부에 매진함.</div>
+            <div class="card" draggable="true" id="event-13" data-index="13">미니 메이 구출: 다이애나의 동생이 후두염에 걸렸을 때 앤이 침착하게 간호해 살려냄.</div>
+            <div class="card" draggable="true" id="event-16" data-index="16">화이트 샌즈 공연: 콘서트에서 시 낭송을 멋지게 성공하며 숙녀로 인정받음.</div>
+            <div class="card" draggable="true" id="event-14" data-index="14">초록색 염색: 빨간 머리가 싫어 염색을 시도했다가 머리카락이 초록색이 되어 잘라냄.</div>
+
+            <div class="card" draggable="true" id="event-18" data-index="18">매슈의 죽음: 평생 앤을 지지해 준 매슈 할아버지가 심장마비로 세상을 떠남.</div>
+            <div class="card" draggable="true" id="event-20" data-index="20">길버트와의 화해: 길버트가 앤에게 학교 교사 자리를 양보하고, 둘은 오랜 오해를 풀고 친구가 됨.</div>
+            <div class="card" draggable="true" id="event-17" data-index="17">장학금 수혜: 퀸 학원을 1등으로 졸업하며 대학 진학 장학금을 받게 됨.</div>
+            <div class="card" draggable="true" id="event-19" data-index="19">희생적 선택: 눈이 나빠진 마릴라를 위해 대학 진학을 포기하고 마을에 남기로 함.</div>
+        </div>
+
+        <div class="timeline">
+            <div class="slot" data-order="1" data-expected="1"></div>
+            <div class="slot" data-order="2" data-expected="2"></div>
+            <div class="slot" data-order="3" data-expected="3"></div>
+            <div class="slot" data-order="4" data-expected="4"></div>
+            <div class="slot" data-order="5" data-expected="5"></div>
+            <div class="slot" data-order="6" data-expected="6"></div>
+            <div class="slot" data-order="7" data-expected="7"></div>
+            <div class="slot" data-order="8" data-expected="8"></div>
+            <div class="slot" data-order="9" data-expected="9"></div>
+            <div class="slot" data-order="10" data-expected="10"></div>
+            <div class="slot" data-order="11" data-expected="11"></div>
+            <div class="slot" data-order="12" data-expected="12"></div>
+            <div class="slot" data-order="13" data-expected="13"></div>
+            <div class="slot" data-order="14" data-expected="14"></div>
+            <div class="slot" data-order="15" data-expected="15"></div>
+            <div class="slot" data-order="16" data-expected="16"></div>
+            <div class="slot" data-order="17" data-expected="17"></div>
+            <div class="slot" data-order="18" data-expected="18"></div>
+            <div class="slot" data-order="19" data-expected="19"></div>
+            <div class="slot" data-order="20" data-expected="20"></div>
+        </div>
+    </div>
+
+    <div class="result" id="message"></div>
+    <button onclick="checkAnswer()">결과 확인하기</button>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const slots = document.querySelectorAll('.slot');
+        const cardContainer = document.getElementById('cards');
+        let draggedCard = null;
+
+        // 드래그 시작 이벤트
+        cards.forEach(card => {
+            card.addEventListener('dragstart', (e) => {
+                draggedCard = card;
+                e.dataTransfer.setData('text/plain', card.id); // 드래그되는 카드의 ID 저장
+                card.style.opacity = '0.4'; // 드래그 중인 카드 투명하게
+            });
+
+            card.addEventListener('dragend', () => {
+                // 드래그가 끝나면 투명도 원래대로
+                if (draggedCard) {
+                    draggedCard.style.opacity = '1';
+                    draggedCard = null;
+                }
+            });
+        });
+
+        // 드롭 대상 (슬롯) 이벤트 설정
+        slots.forEach(slot => {
+            slot.addEventListener('dragover', (e) => {
+                e.preventDefault(); // 드롭을 허용하기 위해 기본 동작 막기
+                slot.classList.add('hovered'); // 드래그 오버 시 시각적 피드백
+            });
+
+            slot.addEventListener('dragleave', () => {
+                slot.classList.remove('hovered'); // 드래그 떠날 때 피드백 제거
+            });
+
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                slot.classList.remove('hovered');
+
+                const data = e.dataTransfer.getData('text/plain');
+                const droppedCard = document.getElementById(data);
+
+                if (droppedCard) {
+                    // 슬롯에 이미 다른 카드가 있다면, 그 카드를 다시 왼쪽 카드 컨테이너로 보냄
+                    if (slot.children.length > 0) {
+                        const existingCard = slot.children[0];
+                        cardContainer.appendChild(existingCard);
+                    }
+                    slot.appendChild(droppedCard);
+                    droppedCard.style.opacity = '1'; // 드롭된 카드를 불투명하게
+                }
+            });
+        });
+
+        // 결과 확인 함수
+        function checkAnswer() {
+            let correctCount = 0;
+            const message = document.getElementById('message');
+            message.textContent = ""; // 메시지 초기화
+
+            slots.forEach(slot => {
+                // 이전에 적용된 결과 클래스 제거
+                slot.classList.remove('correct', 'incorrect');
+                slot.style.borderColor = "#a0522d"; // 기본 테두리 색상으로 초기화
+
+                const card = slot.children[0]; // 슬롯 안에 있는 카드
+                
+                if (card) {
+                    // 카드가 있고, data-index가 data-expected와 일치하면 정답
+                    if (card.getAttribute('data-index') === slot.getAttribute('data-expected')) {
+                        correctCount++;
+                        slot.classList.add('correct');
+                    } else {
+                        slot.classList.add('incorrect');
+                    }
+                } else {
+                    // 슬롯이 비어있으면 오답 처리 (혹은 다른 방식으로 처리 가능)
+                    slot.classList.add('incorrect');
+                }
+            });
+
+            if (correctCount === slots.length) { // 모든 슬롯에 카드가 있고 모두 정답일 경우
+                message.textContent = "✨ 대단해요! 앤의 모든 스토리를 완벽하게 이해하고 있군요!";
+                message.style.color = "#28a745"; // 초록색
+            } else {
+                message.textContent = `다시 한번 앤의 이야기를 떠올려 볼까요? (맞춘 개수: ${correctCount}/${slots.length})`;
+                message.style.color = "#dc3545"; // 빨간색
+            }
+        }
+    </script>
+</body>
+</html>

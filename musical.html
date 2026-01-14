@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Musical Master Class</title>
+    <style>
+        :root {
+            --primary-color: #630d0d;
+            --accent-color: #ffd700;
+            --bg-color: #fffaf5;
+        }
+        body { font-family: 'Pretendard', sans-serif; background-color: var(--bg-color); color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        h1 { text-align: center; color: var(--primary-color); border-bottom: 3px double var(--primary-color); padding-bottom: 10px; }
+        
+        /* 탭 스타일 */
+        .tab-menu { display: flex; justify-content: space-around; margin-bottom: 30px; border-bottom: 2px solid #ddd; }
+        .tab-btn { padding: 10px 20px; border: none; background: none; cursor: pointer; font-size: 1.1em; font-weight: bold; color: #777; transition: 0.3s; }
+        .tab-btn.active { color: var(--primary-color); border-bottom: 4px solid var(--primary-color); }
+
+        /* 컨텐츠 스타일 */
+        .content-section { display: none; animation: fadeIn 0.5s; }
+        .content-section.active { display: block; }
+        
+        .item { margin-bottom: 25px; padding-left: 15px; border-left: 4px solid var(--accent-color); }
+        .item h3 { margin: 0 0 10px 0; color: #444; }
+        .example { background: #f0f0f0; padding: 10px; border-radius: 5px; font-style: italic; font-size: 0.9em; margin-top: 5px; }
+        .example span { font-weight: bold; color: #c0392b; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎭 Musical Master Class</h1>
+    <p style="text-align: center;">종합예술 '뮤지컬'의 세계에 오신 것을 환영합니다.</p>
+
+    <div class="tab-menu">
+        <button class="tab-btn active" onclick="showTab(0)">📜 역사</button>
+        <button class="tab-btn" onclick="showTab(1)">🧩 구성요소</button>
+        <button class="tab-btn" onclick="showTab(2)">🎬 제작단계</button>
+        <button class="tab-btn" onclick="showTab(3)">🎸 하위장르</button>
+        <button class="tab-btn" onclick="showTab(4)">📖 주요용어</button>
+    </div>
+
+    <div id="contents">
+        <div class="content-section active">
+            <div class="item">
+                <h3>1. 기원: 오페레타(Operetta)</h3>
+                <p>19세기 후반 유럽에서 유행한 가벼운 오페라에서 시작되었습니다.</p>
+                <div class="example"><span>예시:</span> 요한 슈트라우스의 '박쥐', 오펜바흐의 '천국과 지옥'</div>
+            </div>
+            <div class="item">
+                <h3>2. 북 뮤지컬(Book Musical)의 탄생</h3>
+                <p>단순 나열형 쇼에서 벗어나 줄거리와 노래가 유기적으로 결합된 현대적 형태의 시작입니다.</p>
+                <div class="example"><span>예시:</span> 1927년 작 '쇼 보트(Show Boat)'</div>
+            </div>
+            <div class="item">
+                <h3>3. 황금기 (1940~50년대)</h3>
+                <p>로저스와 해머스타인 콤비가 등장하며 대중적 인기를 끌었습니다.</p>
+                <div class="example"><span>예시:</span> '오클라호마!', '사운드 오브 뮤직'</div>
+            </div>
+            <div class="item">
+                <h3>4. 메가 뮤지컬 시대 (1980년대)</h3>
+                <p>화려한 볼거리와 거대한 무대 장치를 강조하는 영국산 뮤지컬이 세계를 제패했습니다.</p>
+                <div class="example"><span>예시:</span> '오페라의 유령', '레 미제라블', '캣츠'</div>
+            </div>
+            <div class="item">
+                <h3>5. 현대의 다양성</h3>
+                <p>힙합, 록 등 다양한 장르와의 결합과 역사 재해석이 이루어지고 있습니다.</p>
+                <div class="example"><span>예시:</span> '해밀턴', '디어 에반 핸슨'</div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="item">
+                <h3>1. 대본 (Libretto/Book)</h3>
+                <p>극의 전체적인 줄거리와 대사를 담당합니다.</p>
+            </div>
+            <div class="item">
+                <h3>2. 음악 (Score)</h3>
+                <p>넘버(Number)라고 불리는 곡들의 집합입니다.</p>
+                <div class="example"><span>예시:</span> '지킬앤하이드'의 '지금 이 순간'</div>
+            </div>
+            <div class="item">
+                <h3>3. 가사 (Lyrics)</h3>
+                <p>멜로디에 실린 이야기로, 인물의 감정과 서사를 전달합니다.</p>
+            </div>
+            <div class="item">
+                <h3>4. 안무 (Choreography)</h3>
+                <p>단순한 춤을 넘어 신체 언어로 이야기를 표현합니다.</p>
+                <div class="example"><span>예시:</span> '시카고'의 밥 포시 스타일 안무</div>
+            </div>
+            <div class="item">
+                <h3>5. 무대미술 (Staging)</h3>
+                <p>조명, 세트, 의상 등 시각적 효과를 총칭합니다.</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="item"><h3>1. 프리 프로덕션: 기획 및 대본 작성</h3></div>
+            <div class="item"><h3>2. 캐스팅: 주연 및 앙상블 오디션</h3></div>
+            <div class="item"><h3>3. 연습 기간: 대본 리딩, 음악 연습, 안무 습득</h3></div>
+            <div class="item"><h3>4. 테크니컬 리허설: 조명, 음향, 무대 전환 맞추기</h3></div>
+            <div class="item"><h3>5. 프리뷰 및 본 공연: 관객 반응 확인 후 수정 및 정식 개막</h3></div>
+        </div>
+
+        <div class="content-section">
+            <div class="item">
+                <h3>1. 주크박스 뮤지컬</h3>
+                <p>기존의 대중가요를 활용해 만든 뮤지컬입니다.</p>
+                <div class="example"><span>예시:</span> 아바(ABBA)의 음악으로 만든 '맘마미아'</div>
+            </div>
+            <div class="item">
+                <h3>2. 록 뮤지컬</h3>
+                <p>강렬한 록 음악이 중심이 되는 형태입니다.</p>
+                <div class="example"><span>예시:</span> '렌트', '헤드윅'</div>
+            </div>
+            <div class="item">
+                <h3>3. 무비컬 (Movical)</h3>
+                <p>성공한 영화를 원작으로 제작된 뮤지컬입니다.</p>
+                <div class="example"><span>예시:</span> '빌리 엘리어트', '라이온 킹'</div>
+            </div>
+            <div class="item">
+                <h3>4. 송쓰루 (Sung-through) 뮤지컬</h3>
+                <p>대사 없이 모든 내용을 노래로만 전달합니다.</p>
+                <div class="example"><span>예시:</span> '레 미제라블', '지저스 크라이스트 수퍼스타'</div>
+            </div>
+            <div class="item">
+                <h3>5. 창작 뮤지컬</h3>
+                <p>해외 라이선스가 아닌 국내 기술로 제작된 작품입니다.</p>
+                <div class="example"><span>예시:</span> '프랑켄슈타인', '영웅'</div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="item"><h3>1. 서곡 (Overture): 공연 시작 전 주요 멜로디를 연주함</h3></div>
+            <div class="item"><h3>2. 앙상블 (Ensemble): 군무와 합창으로 무대를 풍성하게 하는 배우들</h3></div>
+            <div class="item"><h3>3. 리프라이즈 (Reprise): 앞서 나온 곡을 변주하여 다시 부름</h3></div>
+            <div class="item"><h3>4. 커튼콜 (Curtain Call): 공연 종료 후 배우들이 인사하는 시간</h3></div>
+            <div class="item"><h3>5. 쇼스토퍼 (Show-stopper): 관객의 환호로 공연이 잠시 멈출 만큼 훌륭한 장면</h3></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTab(index) {
+        // 모든 탭 버튼과 컨텐츠 가져오기
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.content-section');
+
+        // 모든 클래스 초기화
+        tabs.forEach(tab => tab.classList.remove('active'));
+        contents.forEach(content => content.classList.remove('active'));
+
+        // 선택된 탭 활성화
+        tabs[index].classList.add('active');
+        contents[index].classList.add('active');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>K-POP Core Choreography 20</title>
+    <style>
+        :root {
+            --kpop-pink: #ff007a;
+            --kpop-purple: #7000ff;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+        }
+        body { font-family: 'Pretendard', sans-serif; background-color: var(--dark-bg); color: white; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; padding: 50px 0; background: linear-gradient(45deg, var(--kpop-pink), var(--kpop-purple)); border-radius: 15px; margin-bottom: 30px; }
+        h1 { margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .dance-card { background: var(--card-bg); border-radius: 12px; padding: 20px; transition: transform 0.3s, border-color 0.3s; border: 1px solid #333; display: flex; flex-direction: column; }
+        .dance-card:hover { transform: translateY(-5px); border-color: var(--kpop-pink); }
+        
+        .category { font-size: 0.8em; color: var(--kpop-pink); font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+        .song-title { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; color: #fff; }
+        .description { font-size: 0.9em; color: #bbb; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+        
+        .btn-link { display: inline-block; text-align: center; background: #333; color: white; text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; transition: 0.2s; }
+        .btn-link:hover { background: #ff0000; } /* YouTube Red */
+        
+        .point-tag { display: inline-block; background: #333; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-top: 10px; color: var(--kpop-purple); border: 1px solid var(--kpop-purple); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>K-POP Core Choreography</h1>
+        <p>전 세계를 사로잡은 K-POP 레전드 안무 20선</p>
+    </header>
+
+    <div class="grid" id="dance-grid">
+        </div>
+</div>
+
+<script>
+    const danceData = [
+        { cat: "Legend", title: "H.O.T. - Candy", point: "망치춤, 파워레이서", desc: "K-POP 안무의 시상. 귀여운 장갑과 엉덩이 춤이 포인트.", link: "https://www.youtube.com/results?search_query=H.O.T.+Candy+dance+practice" },
+        { cat: "Legend", title: "소녀시대 - Gee", point: "개다리춤", desc: "전 국민이 따라 했던 'G'를 그리는 손동작과 경쾌한 스텝.", link: "https://www.youtube.com/results?search_query=소녀시대+Gee+안무" },
+        { cat: "Legend", title: "Wonder Girls - Tell Me", point: "찌르기 춤", desc: "복고 열풍의 주역. 어깨를 흔들며 손가락으로 찌르는 동작.", link: "https://www.youtube.com/results?search_query=Wonder+Girls+Tell+Me+dance" },
+        { cat: "Performance", title: "샤이니 - Sherlock", point: "잔상 안무", desc: "마치 사진이 겹쳐 보이는 듯한 고난도 대형 이동이 특징.", link: "https://www.youtube.com/results?search_query=SHINee+Sherlock+dance+practice" },
+        { cat: "Global Hit", title: "싸이 - 강남스타일", point: "말춤", desc: "설명이 필요 없는 전 세계적 히트작. 하체 근력이 중요!", link: "https://www.youtube.com/results?search_query=PSY+Gangnam+Style+dance" },
+        { cat: "3rd Gen", title: "BTS - IDOL", point: "니킥 춤", desc: "한국 전통 무용과 아프리카 댄스가 결합된 폭발적 에너지.", link: "https://www.youtube.com/results?search_query=BTS+IDOL+dance+practice" },
+        { cat: "3rd Gen", title: "EXO - Growl (으르렁)", point: "어반 힙합", desc: "원테이크 뮤직비디오로 유명한 세련된 교복 안무의 정석.", link: "https://www.youtube.com/results?search_query=EXO+Growl+dance+practice" },
+        { cat: "3rd Gen", title: "TWICE - TT", point: "TT 포즈", desc: "눈물 흘리는 모양을 형상화한 귀엽고 킬링 파트가 확실한 안무.", link: "https://www.youtube.com/results?search_query=TWICE+TT+dance+practice" },
+        { cat: "3rd Gen", title: "Blackpink - 뚜두뚜두", point: "권총 춤", desc: "양손으로 총을 쏘는 듯한 동작이 압권인 파워풀한 퍼포먼스.", link: "https://www.youtube.com/results?search_query=Blackpink+DDU-DU+DDU-DU+dance+practice" },
+        { cat: "Trend", title: "NewJeans - Hype Boy", point: "프리스타일 느낌", desc: "자연스러우면서도 힙한 느낌을 살려야 하는 MZ세대 대표 안무.", link: "https://www.youtube.com/results?search_query=NewJeans+Hype+Boy+dance+practice" },
+        { cat: "Trend", title: "IVE - Love Dive", point: "거울 춤", desc: "자신을 바라보는 듯한 우아하고 몽환적인 손동작이 포인트.", link: "https://www.youtube.com/results?search_query=IVE+Love+Dive+dance+practice" },
+        { cat: "Performance", title: "SEVENTEEN - 아주 NICE", point: "서스펜더 춤", desc: "멜빵을 활용한 칼군무의 정점. 엄청난 활동량을 요구함.", link: "https://www.youtube.com/results?search_query=SEVENTEEN+Very+Nice+dance+practice" },
+        { cat: "Performance", title: "ITZY - Wannabe", point: "어깨 춤", desc: "류진의 도입부 어깨 털기 안무로 유명한 고난도 퍼포먼스.", link: "https://www.youtube.com/results?search_query=ITZY+Wannabe+dance+practice" },
+        { cat: "Trend", title: "aespa - Next Level", point: "ㄷ자 춤", desc: "팔을 'ㄷ'자 모양으로 꺾는 중독성 강한 시그니처 포즈.", link: "https://www.youtube.com/results?search_query=aespa+Next+Level+dance+practice" },
+        { cat: "Performance", title: "NCT 127 - 영웅 (Kick It)", point: "이소룡 무술", desc: "무술 동작을 안무에 녹여낸 독특하고 강렬한 스타일.", link: "https://www.youtube.com/results?search_query=NCT+127+Kick+It+dance+practice" },
+        { cat: "Global Hit", title: "Red Velvet - 빨간 맛", point: "상큼 발랄", desc: "여름 하면 생각나는 과일처럼 톡톡 튀는 안무 동작.", link: "https://www.youtube.com/results?search_query=Red+Velvet+Red+Flavor+dance+practice" },
+        { cat: "3rd Gen", title: "방탄소년단 - 봄날", point: "현대무용", desc: "가사에 맞춘 서정적이고 아름다운 선이 돋보이는 안무.", link: "https://www.youtube.com/results?search_query=BTS+Spring+Day+dance+practice" },
+        { cat: "Performance", title: "Stray Kids - 樂 (LALALALA)", point: "락 스피릿", desc: "자유분방하면서도 에너지가 넘치는 고난도 군무.", link: "https://www.youtube.com/results?search_query=Stray+Kids+LALALALA+dance+practice" },
+        { cat: "Legend", title: "2PM - Heartbeat", point: "좀비 안무, 탑 쌓기", desc: "심장 박동 소리에 맞춘 강렬하고 연극적인 퍼포먼스.", link: "https://www.youtube.com/results?search_query=2PM+Heartbeat+dance+practice" },
+        { cat: "Trend", title: "LE SSERAFIM - ANTIFRAGILE", point: "머슬캣 춤", desc: "근육을 강조하며 유연함을 뽐내는 중독성 강한 안무.", link: "https://www.youtube.com/results?search_query=LE+SSERAFIM+ANTIFRAGILE+dance+practice" }
+    ];
+
+    const grid = document.getElementById('dance-grid');
+
+    danceData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'dance-card';
+        card.innerHTML = `
+            <div class="category">${item.cat}</div>
+            <div class="song-title">${item.title}</div>
+            <div class="description">${item.desc}</div>
+            <div><span class="point-tag">Point: ${item.point}</span></div>
+            <br>
+            <a href="${item.link}" target="_blank" class="btn-link">영상 보러가기 ▶</a>
+        `;
+        grid.appendChild(card);
+    });
+</script>
+
+</body>
+</html>

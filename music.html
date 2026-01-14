@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Musical Lyricist Workshop</title>
+    <style>
+        :root {
+            --main-gold: #d4af37;
+            --theater-red: #800000;
+            --paper-white: #ffffff;
+        }
+        body { font-family: 'Pretendard', sans-serif; background-color: #222; color: #eee; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; padding: 40px 0; border-bottom: 2px solid var(--main-gold); margin-bottom: 30px; }
+        h1 { color: var(--main-gold); font-size: 2.5em; margin: 0; }
+        
+        .song-card { background: var(--paper-white); color: #333; border-radius: 12px; padding: 25px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .song-info { border-bottom: 2px solid #eee; margin-bottom: 15px; padding-bottom: 10px; }
+        .song-title { font-size: 1.4em; font-weight: bold; color: var(--theater-red); }
+        .musical-name { font-size: 0.9em; color: #666; }
+
+        .lyrics-original { background: #f9f9f9; padding: 15px; border-radius: 8px; font-style: italic; line-height: 1.8; white-space: pre-wrap; margin-bottom: 20px; border-left: 5px solid var(--main-gold); }
+        
+        .rewrite-area { width: 100%; border: 2px solid #ddd; border-radius: 8px; padding: 15px; font-family: inherit; font-size: 1em; line-height: 1.8; resize: vertical; box-sizing: border-box; background: #fffde7; }
+        .rewrite-area:focus { outline: none; border-color: var(--theater-red); }
+        
+        .btn-save { margin-top: 10px; padding: 10px 20px; background: var(--theater-red); color: white; border: none; border-radius: 5px; cursor: pointer; float: right; }
+        .btn-save:hover { background: #a00000; }
+        .footer { text-align: center; margin-top: 50px; color: #888; font-size: 0.9em; padding-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎭 Musical Lyricist Workshop</h1>
+        <p>명곡의 멜로디 위에 여러분만의 이야기를 입혀보세요.</p>
+    </header>
+
+    <div id="workshop-list">
+        </div>
+
+    <div class="footer">
+        &copy; 2024 Musical Education Project - Creative Writing Class
+    </div>
+</div>
+
+<script>
+    const songData = [
+        { title: "지금 이 순간 (This is the Moment)", musical: "지킬 앤 하이드", lyrics: "지금 이 순간 지금 여기\n간절히 바래왔던 이 순간\n나만의 꿈이 나만의 소망\n이뤄질지 몰라 바로 오늘" },
+        { title: "나를 태워라", musical: "이순신", lyrics: "나를 태워라 저 불꽃처럼\n나를 태워라 저 바람처럼\n쓰러지지 않는 저 불사조 되어\n이 땅을 지키리라" },
+        { title: "Defying Gravity", musical: "위키드", lyrics: "한계 따윈 없어 내 길을 갈 거야\n누구도 나를 가둘 순 없어\n이제는 자유를 향해 날아올라\n중력을 벗어나 날아오를래" },
+        { title: "황금별", musical: "모차르트!", lyrics: "아주 먼 옛날 어느 나라에\n세상을 다 가진 왕이 살았지\n하지만 그는 성벽을 높이 쌓고\n아무도 나가지 못하게 했네" },
+        { title: "대성당들의 시대", musical: "노트르담 드 파리", lyrics: "대성당들의 시대가 찾아왔어\n이제 세상은 새로운 천년을 맞이하지\n하늘 끝까지 닿으려는 인간들의 욕망\n유리와 돌 위에 역사를 써내려가네" },
+        { title: "On My Own", musical: "레 미제라블", lyrics: "나 홀로 길을 걸으면\n그와 함께 있는 것 같아\n어둠 속에서 그를 느끼며\n아침이 올 때까지 거리를 헤매이네" },
+        { title: "내 운명 피하고 싶어", musical: "모차르트!", lyrics: "내 운명 피하고 싶어\n내 가슴을 짓누르는 이 굴레\n벗어날 수만 있다면 어디든 가리\n운명이여 나를 놓아다오" },
+        { title: "Memory", musical: "캣츠", lyrics: "메모리 달빛 아래 홀로\n지나간 날을 떠올려보네\n그때는 정말 행복했었지\n새로운 날이 밝아오려 하네" },
+        { title: "Circle of Life", musical: "라이온 킹", lyrics: "세상 모든 것들이 탄생의 빛을 보네\n우리가 걸어가는 이 길 위의 시간들\n생명의 수레바퀴 안에서\n모두가 연결되어 살아가네" },
+        { title: "그리워", musical: "영웅", lyrics: "그리운 어머니 내 어머니\n당신 앞에 서면 나는 작은 아이\n부디 이 아들을 용서하세요\n조국의 독립을 위해 떠나야 합니다" },
+        { title: "The Phantom of the Opera", musical: "오페라의 유령", lyrics: "내 영혼의 노래 소리 들리는가\n그대의 꿈속으로 내가 찾아가리\n이제 우리는 하나가 되어\n어둠 속의 환상을 노래하리" },
+        { title: "Santa Fe", musical: "뉴지스", lyrics: "산타페 저 푸른 하늘 아래\n나만의 낙원을 찾아 떠나리\n지긋지긋한 이 도시를 벗어나\n자유로운 바람이 되어 살고 싶어" },
+        { title: "그게 나의 전부란 걸", musical: "번지점프를 하다", lyrics: "너를 처음 본 그 순간부터\n내 세상은 온통 너로 가득해\n비가 내리는 창밖을 보며\n너의 이름을 나지막이 불러보네" },
+        { title: "Seasons of Love", musical: "렌트", lyrics: "오십이만 오천 육백 분의 귀한 시간\n어떻게 그 시간을 측정할 수 있나\n사랑으로 측정해봐요\n우리의 삶을 사랑으로 가득 채워요" },
+        { title: "Dancing Queen", musical: "맘마미아!", lyrics: "춤을 춰봐 인생은 아름다워\n너는 우리의 댄싱퀸\n열일곱 그 눈부신 나이\n음악에 몸을 맡기고 리듬을 느껴봐" },
+        { title: "Maria", musical: "웨스트 사이드 스토리", lyrics: "마리아 나는 그 이름을 불렀네\n세상에서 가장 아름다운 이름\n갑자기 세상의 모든 소리 멈추고\n오직 마리아 그 소리만 들려오네" },
+        { title: "너의 꿈속에서", musical: "프랑켄슈타인", lyrics: "너의 꿈속에서 살고 싶어\n차가운 기계의 심장이 아닌\n따스한 인간의 숨결을 느끼며\n우리의 꿈이 영원하길 기도해" },
+        { title: "나를 사랑해주는 사람", musical: "어쩌면 해피엔딩", lyrics: "창밖에는 비가 내리고\n우리는 이곳에 마주 앉아\n서로의 고장 난 마음을 고치며\n함께 할 내일을 꿈꾸고 있어" },
+        { title: "만약에 (If Only)", musical: "인어공주", lyrics: "만약에 내가 사람이 된다면\n그대 곁에서 함께 걸을 텐데\n물거품이 되어 사라질지라도\n진실한 사랑을 전하고 싶어" },
+        { title: "Tomorrow", musical: "애니", lyrics: "내일은 태양이 뜰 거야\n아무리 힘들고 지쳐도 참아봐\n슬픔은 이제 저 멀리 던져버려\n내일이 오면 다시 웃을 수 있을 거야" }
+    ];
+
+    const listContainer = document.getElementById('workshop-list');
+
+    songData.forEach((song, index) => {
+        const card = document.createElement('div');
+        card.className = 'song-card';
+        card.innerHTML = `
+            <div class="song-info">
+                <span class="song-title">${index + 1}. ${song.title}</span><br>
+                <span class="musical-name">Musical [${song.musical}]</span>
+            </div>
+            <div class="lyrics-original">${song.lyrics}</div>
+            <textarea class="rewrite-area" placeholder="위 가사의 운율에 맞춰 자신만의 가사를 써보세요..." rows="5"></textarea>
+            <button class="btn-save" onclick="alert('가사가 임시 저장되었습니다!')">저장하기</button>
+            <div style="clear:both;"></div>
+        `;
+        listContainer.appendChild(card);
+    });
+</script>
+
+</body>
+</html>
