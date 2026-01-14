@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Musical Project</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Pretendard:wght@300;500;700&display=swap');
+
+        :root {
+            --sidebar-width: 280px;
+            --primary-accent: #ff0055;
+            /* Vibrant Pink/Red */
+            --secondary-accent: #7000ff;
+            /* Deep Purple */
+            --bg-dark: #0f0f13;
+            --surface-dark: #1a1a23;
+            --text-main: #ffffff;
+            --text-muted: #8b8b9b;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--surface-dark) 0%, #0a0a0e 100%);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .brand {
+            margin-bottom: 50px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .brand:hover {
+            transform: scale(1.02);
+        }
+
+        .brand h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, #bbb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .brand .teacher-name {
+            display: block;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .brand span.project-title {
+            font-size: 0.8rem;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            padding: 18px 20px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            transform: translateX(5px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-btn.active {
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+            border: none;
+        }
+
+        .menu-btn i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        /* Menu Icons (Emoji substitute for simplicity/reliability without FontAwesome) */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            text-align: center;
+            margin-right: 15px;
+            font-style: normal;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            background: #000;
+            position: relative;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.15) 0%, transparent 40%);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        iframe.loaded {
+            opacity: 1;
+        }
+
+        .welcome-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+            /* Let clicks pass through if needed, but here it's main view */
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .welcome-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.6;
+            animation: slideUp 0.8s ease-out 0.1s backwards;
+        }
+
+        .start-badge {
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--primary-accent);
+            border: 1px solid var(--primary-accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 0, 85, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 85, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="brand" onclick="resetToHome()">
+            <span class="teacher-name">교사 김영림</span>
+            <span class="project-title">Class 1 Project</span>
+            <h1>High School<br>Musical</h1>
+        </div>
+
+        <div class="menu">
+            <button class="menu-btn" onclick="loadPage('musical.html', this)">
+                <span class="icon">🎭</span> 뮤지컬의 기초
+            </button>
+            <button class="menu-btn" onclick="loadPage('anstory.html', this)">
+                <span class="icon">📖</span> 스토리텔링
+            </button>
+            <button class="menu-btn" onclick="loadPage('music.html', this)">
+                <span class="icon">🎼</span> 작사 워크숍
+            </button>
+            <button class="menu-btn" onclick="loadPage('dance.html', this)">
+                <span class="icon">💃</span> K-POP 안무
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="welcome-screen" id="welcome">
+            <div class="welcome-title">Make Your Stage</div>
+            <div class="welcome-desc">
+                고등학교 1학년 뮤지컬 제작 프로젝트에 오신 것을 환영합니다.<br>
+                왼쪽 메뉴를 클릭하여 각 단계를 시작해보세요.
+            </div>
+            <div class="start-badge">Select a menu to start</div>
+        </div>
+        <iframe id="content-frame" src="" title="Content Area"></iframe>
+    </main>
+
+    <script>
+        function loadPage(pageUrl, btnElement) {
+            const frame = document.getElementById('content-frame');
+            const welcome = document.getElementById('welcome');
+            const buttons = document.querySelectorAll('.menu-btn');
+
+            // Update Active State
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Fade out welcome if visible
+            welcome.classList.add('hidden');
+
+            // Load Content
+            frame.classList.remove('loaded'); // simple fade out effect reset
+
+            setTimeout(() => {
+                frame.src = pageUrl;
+                frame.onload = () => {
+                    frame.classList.add('loaded');
+                };
+            }, 50); // slight delay to allow fade out transition start if we had full page transitions
+        }
+
+        function resetToHome() {
+            const frame = document.getElementById('content-frame');
+            const welcome = document.getElementById('welcome');
+            const buttons = document.querySelectorAll('.menu-btn');
+
+            // Deactivate all buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show welcome screen
+            welcome.classList.remove('hidden');
+
+            // Reset iframe
+            frame.classList.remove('loaded');
+            setTimeout(() => {
+                frame.src = '';
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
